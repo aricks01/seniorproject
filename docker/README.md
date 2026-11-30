@@ -1,8 +1,9 @@
 # Running StegApp with Docker
 
 Everything needed to build and run is in this folder. `steghide` comes from
-apt; `stegseek` has no package, so the Dockerfile compiles it from source
-(multi-stage, so the compiler never ships in the final image).
+apt; `stegseek` is installed from the prebuilt `.deb` on its GitHub releases.
+The build runs `steghide --version` and `stegseek --version`, so a broken
+install fails the build rather than the first request.
 
 ## Quick start (Kali)
 
@@ -16,16 +17,17 @@ Open <http://localhost:8080/>. The frontend and API are the same origin.
 
 ## Configuration
 
-Optional — copy the env template and edit:
+Optional — copy the env template and edit (Compose reads `docker/.env`
+automatically):
 
 ```sh
 cp .env.example .env
 ```
 
-| Variable            | Effect                                                      |
-|---------------------|------------------------------------------------------------|
-| `STEGAPP_API_KEY`   | Require this exact `X-API-Key` on `/api/crack`. Blank = any non-empty key (dev). |
-| `STEGSEEK_VERSION`  | stegseek release compiled in the build stage (default 0.6). |
+| Setting             | Where                      | Effect |
+|---------------------|----------------------------|--------|
+| `STEGAPP_API_KEY`   | `docker/.env` or shell env | Require this exact `X-API-Key` on `/api/crack`. Blank = any non-empty key (dev). |
+| `STEGSEEK_VERSION`  | `build.args` in `docker-compose.yml` | stegseek release whose `.deb` is installed (default 0.6). Rebuild after changing it. |
 
 ## Wordlists
 
